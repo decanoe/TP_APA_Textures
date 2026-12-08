@@ -17,6 +17,10 @@ class RaccordeurRecursif : public Raccordeur {
      */
     virtual int calculerRaccord(MatInt2* distances, int* coupe);
 
+    virtual int computeBestCut(MatInt2* distances, MatInt2& costMatrix, int x, int y);
+
+    virtual void buildBestCut(MatInt2& costMatrix, int x, int y, int* coupe);
+
     virtual ~RaccordeurRecursif(); // destructeur
 
 private:
