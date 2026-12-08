@@ -19,7 +19,7 @@ int RaccordeurRecursifNaif::calculerRaccord(MatInt2* distances, int* coupe)
     return cost;
 }
 int RaccordeurRecursifNaif::computeBestCut(MatInt2* distances, int x, int y) const {
-    if (y == distances->nLignes() - 1) return distances->get(y, x);
+    if (y >= distances->nLignes() - 1) return distances->get(y, x);
     int result = computeBestCut(distances, x, y+1);
     if (x > 0) result = std::min(result, computeBestCut(distances, x-1, y+1));
     if (x < distances->nColonnes() - 1) result = std::min(result, computeBestCut(distances, x+1, y+1));
